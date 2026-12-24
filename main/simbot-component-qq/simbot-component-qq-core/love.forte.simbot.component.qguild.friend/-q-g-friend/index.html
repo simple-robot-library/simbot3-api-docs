@@ -62,7 +62,7 @@
             </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
-        <div class="library-version" id="library-version">5.0.0-Alpha3
+        <div class="library-version" id="library-version">5.0.0-Alpha4
         </div>
         <div class="navigation-controls">
         <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
@@ -118,7 +118,7 @@
   <div class="breadcrumbs"><a href="../../index.html">simbot-component-qq-core</a><span class="delimiter">/</span><a href="../index.html">love.forte.simbot.component.qguild.friend</a><span class="delimiter">/</span><span class="current">QGFriend</span></div>
   <div class="cover ">
     <h1 class="cover"><span><span>QGFriend</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":simbot-component-qq:simbot-component-qq-core/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="index.html">QGFriend</a> : <a href="../../../../simbot-api/love.forte.simbot.definition/-contact/index.html">Contact</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/simple-robot/simpler-robot/tree/dev/simbot-component-qq/simbot-component-qq-core/src/commonMain/kotlin/love/forte/simbot/component/qguild/friend/QGFriend.kt#L45">source</a>)</span></span></div><p class="paragraph">一个QQ的C2C单聊用户目标。 比较类似QQ好友的概念，但实际上并不太一样， <a href="index.html">QGFriend</a> 通常来自消息事件，且只能得知其 openid 信息。</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">ForteScarlet</p></span></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":simbot-component-qq:simbot-component-qq-core/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="index.html">QGFriend</a> : <a href="../../../../simbot-api/love.forte.simbot.definition/-contact/index.html">Contact</a><span class="source-link-wrapper"><span class="source-link" data-element-type="source-link">(<a href="https://github.com/simple-robot/simpler-robot/tree/dev/simbot-component-qq/simbot-component-qq-core/src/commonMain/kotlin/love/forte/simbot/component/qguild/friend/QGFriend.kt#L49">source</a>)</span></span></div><p class="paragraph">QQ 单聊的用户目标。</p><p class="paragraph">通过消息事件取得时，<a href="source-author.html">sourceAuthor</a> 提供该事件附带的资料快照。 通过联系人查找取得时，<a href="user-info.html">userInfo</a> 提供本次查询得到的资料快照。 可通过 <a href="../-q-g-contact-relation/user-info.html">QGContactRelation.userInfo</a> 查询当前资料。</p><span class="kdoc-tag"><h4 class="">Author</h4><p class="paragraph">ForteScarlet</p></span></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
@@ -135,7 +135,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":simbot-component-qq:simbot-component-qq-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="avatar.html">avatar</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">QQ单聊场景下无法获取用户头像，始终得到 <code class="lang-kotlin">null</code>。</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":simbot-component-qq:simbot-component-qq-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="avatar.html">avatar</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">事件或资料查询提供的头像 URL，缺省或空白时为 <code class="lang-kotlin">null</code>。</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -180,7 +180,37 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":simbot-component-qq:simbot-component-qq-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="name.html">name</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">QQ单聊场景下无法获取用户名，始终得到空字符串。</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":simbot-component-qq:simbot-component-qq-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">val </span><a href="name.html">name</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">事件或资料查询提供的昵称，缺省或空白时为空字符串。</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="918988608%2FProperties%2F1483320823" anchor-label="sourceAuthor" id="918988608%2FProperties%2F1483320823" data-filterable-set=":simbot-component-qq:simbot-component-qq-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":simbot-component-qq:simbot-component-qq-core/commonMain" data-filterable-set=":simbot-component-qq:simbot-component-qq-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="source-author.html"><span>source</span><wbr><span><span>Author</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="918988608%2FProperties%2F1483320823"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":simbot-component-qq:simbot-component-qq-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="source-author.html">sourceAuthor</a><span class="token operator">: </span><a href="../../../../simbot-component-qq/simbot-component-qq-api/love.forte.simbot.qguild.event/-c2-c-message-create/-author/index.html">C2CMessageCreate.Author</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">通过消息事件取得时返回发送者资料，其他来源返回 <code class="lang-kotlin">null</code>。</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="531553677%2FProperties%2F1483320823" anchor-label="userInfo" id="531553677%2FProperties%2F1483320823" data-filterable-set=":simbot-component-qq:simbot-component-qq-core/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":simbot-component-qq:simbot-component-qq-core/commonMain" data-filterable-set=":simbot-component-qq:simbot-component-qq-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="user-info.html"><span>user</span><wbr><span><span>Info</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="531553677%2FProperties%2F1483320823"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":simbot-component-qq:simbot-component-qq-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">val </span><a href="user-info.html">userInfo</a><span class="token operator">: </span><a href="../../../../simbot-component-qq/simbot-component-qq-api/love.forte.simbot.qguild.model/-user-info/index.html">UserInfo</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">创建该联系人时已取得的用户资料。没有查询快照时返回 <code class="lang-kotlin">null</code>。</p></div></div></div>
                 </div>
               </div>
             </div>
